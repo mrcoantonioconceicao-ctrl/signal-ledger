@@ -1,0 +1,34 @@
+{
+  "name": "signal-ledger",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --import tsx --test src/**/*.test.ts",
+    "scan": "node --import tsx src/index.ts",
+    "review": "node --import tsx src/review.ts",
+    "mcp": "node --import tsx src/mcp.ts",
+    "scan:repo": "tsx src/repo-scanner.ts",
+    "fix:stage": "tsx src/fix-approval.ts stage",
+    "fix:list": "tsx src/fix-approval.ts list",
+    "fix:approve": "tsx src/fix-approval.ts approve",
+    "fix:reject": "tsx src/fix-approval.ts reject",
+    "pr:prepare": "tsx src/pr-workflow.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
