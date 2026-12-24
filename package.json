@@ -13,7 +13,9 @@
     "fix:list": "tsx src/fix-approval.ts list",
     "fix:approve": "tsx src/fix-approval.ts approve",
     "fix:reject": "tsx src/fix-approval.ts reject",
-    "pr:prepare": "tsx src/pr-workflow.ts"
+    "pr:prepare": "tsx src/pr-workflow.ts",
+    "archive:export": "tsx src/archive.ts export",
+    "archive:verify": "tsx src/archive.ts verify"
   },
   "keywords": [],
   "author": "",
