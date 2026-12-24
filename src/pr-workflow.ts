@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { splitCommand } from './text-tokens.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -18,9 +19,18 @@ async function runCmd(bin: string, binArgs: string[], cwd: string): Promise<stri
 }
 
 function parseGitHubRepo(remoteUrl: string): { owner: string; repo: string } | null {
-  const match = remoteUrl.match(/github\.com[:/]([^/]+)\/([^/.]+)(?:\.git)?$/i);
-  if (!match) return null;
-  return { owner: match[1], repo: match[2] };
+  const marker = 'github.com';
+  const idx = remoteUrl.toLowerCase().indexOf(marker);
+  if (idx === -1) return null;
+  let rest = remoteUrl.slice(idx + marker.length);
+  if (rest.startsWith(':') || rest.startsWith('/')) rest = rest.slice(1);
+  else return null;
+  if (rest.toLowerCase().endsWith('.git')) rest = rest.slice(0, -4);
+  const parts = rest.split('/').filter(Boolean);
+  if (parts.length !== 2) return null;
+  const [owner, repo] = parts;
+  if (repo.includes('.')) return null;
+  return { owner, repo };
 }
 
 async function openGitHubPullRequest(params: {
@@ -81,7 +91,7 @@ async function main() {
     return;
   }
 
-  const testParts = testCmd.trim().split(/\s+/).filter(Boolean);
+  const testParts = splitCommand(testCmd);
   const [testBin, ...testArgs] = testParts;
   console.log(`1/4 Executando verificação real (${testCmd}) em ${repoDir}...`);
   await runCmd(testBin, testArgs, repoDir);

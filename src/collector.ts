@@ -2,6 +2,7 @@ import { analyzeRustAst } from "./ast-analyzer.js";
 import 'dotenv/config';
 import { z } from 'zod';
 import { extractMatchedSignals } from './filter.js';
+import { collapseWhitespace } from './text-tokens.js';
 
 const GitHubIssueSchema = z.object({
   id: z.number(),
@@ -92,7 +93,7 @@ export async function runGitHubRadar(): Promise<ValidatedSignal[]> {
         category: queryItem.category,
         matchedSignals: matched,
         astTags: analyzeRustAst(combinedText).structuralTags,
-        snippet: (issue.body || '').slice(0, 300).replace(/\s+/g, ' '),
+        snippet: collapseWhitespace((issue.body || '').slice(0, 300)),
         createdAt: issue.created_at,
       });
     }
