@@ -33,3 +33,21 @@ CREATE TABLE IF NOT EXISTS verified_fixes (
 
 CREATE INDEX IF NOT EXISTS idx_verified_fixes_category ON verified_fixes(category);
 CREATE INDEX IF NOT EXISTS idx_verified_fixes_ast_tags ON verified_fixes USING GIN(ast_tags);
+
+-- Fila de aprovação humana usada por src/fix-approval.ts (antes fora do
+-- schema versionado; declarado aqui e na migration 003).
+CREATE TABLE IF NOT EXISTS pending_fixes (
+    id SERIAL PRIMARY KEY,
+    category TEXT NOT NULL,
+    ast_tags TEXT[] NOT NULL DEFAULT '{}',
+    fix_pattern_summary TEXT NOT NULL,
+    fix_code_snippet TEXT NOT NULL,
+    verified_in_repo TEXT NOT NULL,
+    test_command TEXT NOT NULL DEFAULT 'npm test',
+    test_verification_output TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    reviewed_at TIMESTAMPTZ DEFAULT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_pending_fixes_status ON pending_fixes(status);
