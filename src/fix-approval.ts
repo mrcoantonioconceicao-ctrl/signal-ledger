@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createPool } from './repository.js';
+import { splitCommand } from './text-tokens.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -19,7 +20,7 @@ function parseTags(raw: string | undefined): string[] {
 }
 
 async function runRealVerification(cmd: string, cwd: string): Promise<string> {
-  const parts = cmd.trim().split(/\s+/).filter(Boolean);
+  const parts = splitCommand(cmd);
   if (parts.length === 0) {
     throw new Error('Comando de verificação vazio.');
   }

@@ -60,6 +60,11 @@ describe('SignalLedger — Filtro Determinístico', () => {
       Verifiquei que seeds = [b"vault", authority.key().as_ref()] e bump não estão batendo com a conta derivada no cliente.
     `;
     assert.equal(hasTechnicalEvidence(realIssue), true);
+    // matched_signals agora guarda nomes estáveis, não fonte de regex.
+    assert.deepEqual(extractMatchedSignals(realIssue), [
+      'constraint_error',
+      'seeds_or_bump',
+    ]);
   });
 
   it('aprova issue com bloco de código e panic em Solana/PDA', () => {
