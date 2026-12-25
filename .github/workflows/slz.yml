@@ -1,0 +1,21 @@
+name: slz
+on:
+  push:
+    branches: [main]
+    paths: ['crates/slz/**', 'src/archive.ts', 'src/archive.test.ts']
+  pull_request:
+    paths: ['crates/slz/**', 'src/archive.ts', 'src/archive.test.ts']
+jobs:
+  slz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --release --manifest-path crates/slz/Cargo.toml
+      - run: cargo build --release --manifest-path crates/slz/Cargo.toml
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
